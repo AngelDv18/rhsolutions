@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="rhsolutions.SolicitudEmpleoPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Solicitud de Empleo"
+             BackgroundColor="#f1f5f9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Shadow x:Key="ButtonShadow"
+                    Brush="Black"
+                    Opacity="0.2"
+                    Radius="8"
+                    Offset="0,2" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView x:Name="MainScrollView">
+        <StackLayout Padding="15,20" Spacing="20">
+
+            <!-- Encabezado con gradiente visual -->
+            <Frame BackgroundColor="#0f172a" CornerRadius="20" Padding="25" HasShadow="True" Margin="0,0,0,10">
+                <Grid>
+                    <Rectangle Fill="White" Opacity="0.05"/>
+                    <StackLayout Spacing="12">
+                        <Label Text="💼 Solicitud de Empleo"
+                               TextColor="White"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                        <Label Text="Tu próxima oportunidad laboral comienza aquí"
+                               TextColor="#94a3b8"
+                               FontSize="16"
+                               HorizontalOptions="Center"
+                               FontAttributes="Italic" />
+                        <BoxView HeightRequest="3" BackgroundColor="#3b82f6" WidthRequest="100" HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Información Personal -->
+            <Frame BackgroundColor="White" CornerRadius="15" Padding="20" HasShadow="True" Margin="0,5">
+                <StackLayout Spacing="18">
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Label Text="👤" FontSize="24" VerticalOptions="Center"/>
+                        <Label Text="Información Personal"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#1e293b"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#e2e8f0" Margin="0,0,0,10"/>
+
+                    <!-- Nombre Completo -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Nombre Completo *" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="0" HasShadow="False">
+                            <Entry x:Name="NombreEntry"
+                                   Placeholder="Ej: Juan Carlos Pérez García"
+                                   PlaceholderColor="#94a3b8"
+                                   TextColor="#1e293b"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   HeightRequest="45" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Email -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Correo Electrónico *" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="0" HasShadow="False">
+                            <Entry x:Name="EmailEntry"
+                                   Placeholder="ejemplo@correo.com"
+                                   Keyboard="Email"
+                                   PlaceholderColor="#94a3b8"
+                                   TextColor="#1e293b"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   HeightRequest="45" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Teléfono Mejorado -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Teléfono Celular *" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+
+                        <!-- Grid para LADA y Número en una sola línea -->
+                        <Grid ColumnDefinitions="120,*" ColumnSpacing="10">
+                            <!-- Selector de LADA -->
+                            <Frame Grid.Column="0" BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="0" HasShadow="True">
+                                <Picker x:Name="LadaPicker"
+                                        Title="LADA"
+                                        TextColor="#1e293b"
+                                        FontSize="14"
+                                        BackgroundColor="LightGray"
+                                        TitleColor="#6b7280"
+                                        HeightRequest="60">
+                                    <Picker.Items>
+                                        <x:String>55 - CDMX</x:String>
+                                        <x:String>33 - GDL</x:String>
+                                        <x:String>81 - MTY</x:String>
+                                        <x:String>656 - JRZ</x:String>
+                                        <x:String>614 - CHH</x:String>
+                                        <x:String>999 - MID</x:String>
+                                        <x:String>744 - ACA</x:String>
+                                        <x:String>998 - CUN</x:String>
+                                        <x:String>662 - HMO</x:String>
+                                        <x:String>222 - PUE</x:String>
+                                        <x:String>444 - SLP</x:String>
+                                        <x:String>818 - NL</x:String>
+                                        <x:String>229 - VER</x:String>
+                                        <x:String>993 - TAB</x:String>
+                                        <x:String>961 - CHIS</x:String>
+                                    </Picker.Items>
+                                </Picker>
+                            </Frame>
+
+                            <!-- Campo de número -->
+                            <Frame Grid.Column="1" BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="0" HasShadow="False">
+                                <Entry x:Name="TelefonoEntry"
+                                       Placeholder="Ej: 1234567"
+                                       MaxLength="7"
+                                       Keyboard="Telephone"
+                                       PlaceholderColor="#94a3b8"
+                                       TextColor="#1e293b"
+                                       FontSize="16"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="45" />
+                            </Frame>
+                        </Grid>
+
+                        <!-- Label para mostrar el número completo -->
+                        <Label x:Name="TelefonoCompletoLabel"
+                               Text=""
+                               TextColor="#059669"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               IsVisible="False"
+                               Margin="5,0,0,0" />
+                    </StackLayout>
+
+                    <!-- Fecha de Nacimiento -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Fecha de Nacimiento *" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="15" HasShadow="False">
+                            <DatePicker x:Name="FechaNacimientoPicker"
+                                       TextColor="#1e293b"
+                                       BackgroundColor="Transparent"
+                                       FontSize="16" />
+                        </Frame>
+                        <!-- Label para mostrar la edad -->
+                        <Label x:Name="EdadLabel"
+                               Text=""
+                               TextColor="#6b7280"
+                               FontSize="13"
+                               Margin="5,0,0,0" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Información Laboral -->
+            <Frame BackgroundColor="White" CornerRadius="15" Padding="20" HasShadow="True" Margin="0,5">
+                <StackLayout Spacing="18">
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Label Text="💼" FontSize="24" VerticalOptions="Center"/>
+                        <Label Text="Información Laboral"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#1e293b"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#e2e8f0" Margin="0,0,0,10"/>
+
+                    <!-- Puesto Deseado -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Puesto Deseado *" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="0" HasShadow="False">
+                            <Entry x:Name="PuestoEntry"
+                                   Placeholder="Ej: Desarrollador Full Stack, Contador Senior"
+                                   PlaceholderColor="#94a3b8"
+                                   TextColor="#1e293b"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   HeightRequest="45" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Área de Trabajo -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Área de Trabajo *" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="10" HasShadow="False">
+                            <Picker x:Name="AreaTrabajoPicker"
+                                    TextColor="#1e293b"
+                                    BackgroundColor="LightGray"
+                                    FontSize="16"
+                                    Title="Seleccione el área"
+                                    TitleColor="#6b7280">
+                                <Picker.Items>
+                                    <x:String>Tecnología e Informática</x:String>
+                                    <x:String>Administración y Finanzas</x:String>
+                                    <x:String>Recursos Humanos</x:String>
+                                    <x:String>Marketing y Ventas</x:String>
+                                    <x:String>Operaciones y Logística</x:String>
+                                    <x:String>Diseño y Creatividad</x:String>
+                                    <x:String>Educación y Capacitación</x:String>
+                                    <x:String>Salud y Medicina</x:String>
+                                    <x:String>Ingeniería</x:String>
+                                    <x:String>Servicios al Cliente</x:String>
+                                    <x:String>Legal</x:String>
+                                    <x:String>Otra</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Salario Esperado -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Salario Esperado (Mensual) *" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="0" HasShadow="False">
+                            <Entry x:Name="SalarioEntry"
+                                   Placeholder="Ej: $25,000.00"
+                                   Keyboard="Numeric"
+                                   PlaceholderColor="#94a3b8"
+                                   TextColor="#1e293b"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   HeightRequest="45" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Experiencia Previa -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Experiencia Previa" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="10" HasShadow="False">
+                            <Editor x:Name="ExperienciaEditor"
+                                    Placeholder="Describa brevemente su experiencia laboral, logros y responsabilidades anteriores..."
+                                    PlaceholderColor="#94a3b8"
+                                    TextColor="#1e293b"
+                                    FontSize="16"
+                                    HeightRequest="120"
+                                    BackgroundColor="Transparent" />
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Educación -->
+            <Frame BackgroundColor="White" CornerRadius="15" Padding="20" HasShadow="True" Margin="0,5">
+                <StackLayout Spacing="18">
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Label Text="🎓" FontSize="24" VerticalOptions="Center"/>
+                        <Label Text="Educación"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#1e293b"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#e2e8f0" Margin="0,0,0,10"/>
+
+                    <!-- Nivel de Estudios -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Nivel de Estudios *" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="15" HasShadow="False">
+                            <Picker x:Name="EducacionPicker"
+                                    TextColor="#1e293b"
+                                    BackgroundColor="LightGray"
+                                    FontSize="16"
+                                    Title="Seleccione su nivel de estudios"
+                                    TitleColor="#6b7280">
+                                <Picker.Items>
+                                    <x:String>Secundaria Completa</x:String>
+                                    <x:String>Preparatoria/Bachillerato</x:String>
+                                    <x:String>Técnico/Tecnólogo</x:String>
+                                    <x:String>Universidad (Licenciatura)</x:String>
+                                    <x:String>Maestría</x:String>
+                                    <x:String>Doctorado</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Institución Educativa -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Institución Educativa" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="0" HasShadow="False">
+                            <Entry x:Name="InstitucionEntry"
+                                   Placeholder="Nombre de la escuela, instituto o universidad"
+                                   PlaceholderColor="#94a3b8"
+                                   TextColor="#1e293b"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   HeightRequest="45" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Carrera/Especialidad -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Carrera/Especialidad" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="0" HasShadow="False">
+                            <Entry x:Name="CarreraEntry"
+                                   Placeholder="Ej: Ingeniería en Sistemas, Administración"
+                                   PlaceholderColor="#94a3b8"
+                                   TextColor="#1e293b"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent"
+                                   HeightRequest="45" />
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Habilidades y Competencias -->
+            <Frame BackgroundColor="White" CornerRadius="15" Padding="20" HasShadow="True" Margin="0,5">
+                <StackLayout Spacing="18">
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Label Text="⚡" FontSize="24" VerticalOptions="Center"/>
+                        <Label Text="Habilidades y Competencias"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#1e293b"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#e2e8f0" Margin="0,0,0,10"/>
+
+                    <!-- Idiomas -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Idiomas" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <StackLayout>
+                            <Frame BackgroundColor="#f0f9ff" BorderColor="#3b82f6" CornerRadius="8" Padding="12" HasShadow="False">
+                                <StackLayout Orientation="Horizontal" Spacing="12">
+                                    <CheckBox x:Name="EspanolCheckBox" Color="#3b82f6" IsChecked="True" IsEnabled="False"/>
+                                    <Label Text="Español (Nativo)" TextColor="#1e40af" FontSize="15" VerticalOptions="Center" />
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="8" Padding="12" HasShadow="False">
+                                <StackLayout Orientation="Horizontal" Spacing="12">
+                                    <CheckBox x:Name="InglesCheckBox" Color="#3b82f6"/>
+                                    <Label Text="Inglés" TextColor="#1e293b" FontSize="15" VerticalOptions="Center" />
+                                    <Picker x:Name="NivelInglesPicker"  BackgroundColor="LightGray" Title="Nivel" TextColor="#1e293b" FontSize="14" IsVisible="False">
+                                        <Picker.Items>
+                                            <x:String>Básico</x:String>
+                                            <x:String>Intermedio</x:String>
+                                            <x:String>Avanzado</x:String>
+                                            <x:String>Nativo</x:String>
+                                        </Picker.Items>
+                                    </Picker>
+                                </StackLayout>
+                            </Frame>
+
+                            <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="8" Padding="12" HasShadow="False">
+                                <StackLayout Orientation="Horizontal" Spacing="12">
+                                    <CheckBox x:Name="OtroIdiomaCheckBox"  Color="#3b82f6"/>
+                                    <Entry x:Name="OtroIdiomaEntry"  Placeholder="Otro idioma Ej: Frances..." IsVisible="False"
+                                           TextColor="#1e293b" BackgroundColor="White" WidthRequest="164"/>
+                                </StackLayout>
+                            </Frame>
+                        </StackLayout>
+                    </StackLayout>
+
+                    <!-- Habilidades Técnicas -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Habilidades Técnicas/Profesionales" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="10" HasShadow="False">
+                            <Editor x:Name="HabilidadesEditor"
+                                    Placeholder="Ej: Microsoft Office, programación, diseño gráfico, manejo de bases de datos..."
+                                    PlaceholderColor="#94a3b8"
+                                    TextColor="#1e293b"
+                                    FontSize="16"
+                                    HeightRequest="100"
+                                    BackgroundColor="Transparent" />
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Disponibilidad -->
+            <Frame BackgroundColor="White" CornerRadius="15" Padding="20" HasShadow="True" Margin="0,5">
+                <StackLayout Spacing="18">
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Label Text="📅" FontSize="24" VerticalOptions="Center"/>
+                        <Label Text="Disponibilidad"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#1e293b"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#e2e8f0" Margin="0,0,0,10"/>
+
+                    <Frame BackgroundColor="#f0f9ff" BorderColor="#3b82f6" CornerRadius="10" Padding="15" HasShadow="False">
+                        <StackLayout Orientation="Horizontal" Spacing="12">
+                            <CheckBox x:Name="DisponibilidadCheckBox" 
+                                      Color="#3b82f6" 
+                                      CheckedChanged="OnDisponibilidadChanged"/>
+                            <Label Text="Disponibilidad inmediata para comenzar a trabajar"
+                                   TextColor="#1e40af"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center" />
+                        </StackLayout>
+                    </Frame>
+
+                    <StackLayout x:Name="FechaDisponibilidadLayout" Spacing="8">
+                        <Label Text="Fecha de Disponibilidad" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="15" HasShadow="False">
+                            <DatePicker x:Name="DisponibilidadPicker"
+                                       TextColor="#1e293b"
+                                       BackgroundColor="Transparent"
+                                       FontSize="16" />
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Modalidad de Trabajo -->
+                    <StackLayout Spacing="8">
+                        <Label Text="Modalidad de Trabajo Preferida" TextColor="#1e293b" FontAttributes="Bold" FontSize="15" />
+                        <Frame BackgroundColor="#f8fafc" BorderColor="#cbd5e1" CornerRadius="10" Padding="15" HasShadow="False">
+                            <Picker x:Name="ModalidadPicker"
+                                    TextColor="#1e293b"
+                                    BackgroundColor="LightGray"
+                                    FontSize="16"
+                                    Title="Seleccione modalidad"
+                                    TitleColor="#6b7280">
+                                <Picker.Items>
+                                    <x:String>Presencial</x:String>
+                                    <x:String>Remoto/Home Office</x:String>
+                                    <x:String>Híbrido</x:String>
+                                    <x:String>Sin preferencia</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Botones de Acción con mejor diseño -->
+            <StackLayout Spacing="12" Margin="0,10,0,20">
+                <Button x:Name="LimpiarButton"
+                        Text="🗑️ Limpiar Formulario"
+                        BackgroundColor="#ef4444"
+                        TextColor="White"
+                        CornerRadius="12"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        HeightRequest="55"
+                        Clicked="OnLimpiarClicked" />
+
+                <Button x:Name="EnviarButton"
+                        Text="📤 Enviar Solicitud"
+                        BackgroundColor="#10b981"
+                        TextColor="White"
+                        CornerRadius="12"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        HeightRequest="55"
+                        Clicked="OnEnviarClicked" />
+            </StackLayout>
+
+            <!-- Resultado mejorado -->
+            <Frame x:Name="ResultadoFrame"
+                   BackgroundColor="#fef3c7"
+                   BorderColor="#f59e0b"
+                   CornerRadius="12"
+                   Padding="20"
+                   IsVisible="False"
+                   Margin="0,0,0,20">
+                <StackLayout Spacing="10">
+                    <Label x:Name="ResultadoTituloLabel"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#92400e" />
+                    <Label x:Name="ResultadoLabel"
+                           TextColor="#92400e"
+                           FontSize="15"
+                           LineBreakMode="WordWrap" />
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
+    
+    
+</ContentPage>

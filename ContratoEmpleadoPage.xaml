@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="rhsolutions.ContratoEmpleadoPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Contrato de Empleado"
+             BackgroundColor="#f8fafc">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="25">
+
+            <!-- Encabezado -->
+            <Frame BackgroundColor="#0f766e" CornerRadius="15" Padding="20" HasShadow="True">
+                <StackLayout Spacing="10">
+                    <Label Text="📝 Generador de Contrato"
+                           TextColor="White"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+                    <Label Text="Complete la información para generar el contrato laboral"
+                           TextColor="#a7f3d0"
+                           FontSize="16"
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Información del Empleado -->
+            <Frame BackgroundColor="White" CornerRadius="12" Padding="20" HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="👤 Datos del Empleado"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#1f2937" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15" RowSpacing="15">
+                        <StackLayout Grid.Column="0" Spacing="8">
+                            <Label Text="Nombre Completo *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="0">
+                                <Entry x:Name="EmpleadoNombreEntry"
+                                       Placeholder="Nombre del empleado"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="#1f2937"
+                                       FontSize="16"
+                                       BackgroundColor="Transparent" />
+                            </Frame>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="CURP/RFC *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="0">
+                                <Entry x:Name="CurpEntry"
+                                       Placeholder="CURP o RFC"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="#1f2937"
+                                        MaxLength="18"
+                                       FontSize="16"
+                                       BackgroundColor="Transparent"
+                                       />
+                            </Frame>
+                        </StackLayout>
+                    </Grid>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Dirección Completa *" TextColor="#374151" FontAttributes="Bold" />
+                        <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="5">
+                            <Editor x:Name="DireccionEditor"
+                                    Placeholder="Calle, número, colonia, ciudad, estado, código postal"
+                                    PlaceholderColor="#9ca3af"
+                                    TextColor="#1f2937"
+                                    FontSize="16"
+                                    HeightRequest="80"
+                                    BackgroundColor="Transparent" />
+                        </Frame>
+                    </StackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <StackLayout Grid.Column="0" Spacing="8">
+                            <Label Text="Teléfono *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="0">
+                                <Entry x:Name="TelefonoEmpleadoEntry"
+                                       Placeholder="(555) 123-4567"
+                                       Keyboard="Telephone"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="#1f2937"
+                                       FontSize="16"
+                                       BackgroundColor="Transparent" />
+                            </Frame>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="Email *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="0">
+                                <Entry x:Name="EmailEmpleadoEntry"
+                                       Placeholder="correo@ejemplo.com"
+                                       Keyboard="Email"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="#1f2937"
+                                       FontSize="16"
+                                       BackgroundColor="Transparent" />
+                            </Frame>
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Información del Puesto -->
+            <Frame BackgroundColor="White" CornerRadius="12" Padding="20" HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="💼 Información del Puesto"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#1f2937" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15" RowSpacing="15">
+                        <StackLayout Grid.Column="0" Spacing="8">
+                            <Label Text="Puesto/Cargo *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="0">
+                                <Entry x:Name="PuestoEntry"
+                                       Placeholder="Título del puesto"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="#1f2937"
+                                       FontSize="16"
+                                       BackgroundColor="Transparent" />
+                            </Frame>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="Departamento *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="12">
+                                <Picker x:Name="DepartamentoPicker"
+                                        TextColor="#1f2937"
+                                        BackgroundColor="LightGreen"
+                                        Title="Seleccionar departamento">
+                                    <Picker.Items>
+                                        <x:String>Recursos Humanos</x:String>
+                                        <x:String>Tecnología</x:String>
+                                        <x:String>Finanzas</x:String>
+                                        <x:String>Marketing</x:String>
+                                        <x:String>Ventas</x:String>
+                                        <x:String>Operaciones</x:String>
+                                        <x:String>Legal</x:String>
+                                        <x:String>Administración</x:String>
+                                    </Picker.Items>
+                                </Picker>
+                            </Frame>
+                        </StackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <StackLayout Grid.Column="0" Spacing="8">
+                            <Label Text="Salario Mensual *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="0">
+                                <Entry x:Name="SalarioEntry"
+                                       Placeholder="Ej: $25,000.00"
+                                       Keyboard="Numeric"
+                                       MaxLength="9999999"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="#1f2937"
+                                       FontSize="16"
+                                       BackgroundColor="Transparent"
+                                      />
+                            </Frame>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="Tipo de Contrato *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="12">
+                                <Picker x:Name="TipoContratoPicker"
+                                        TextColor="#1f2937"
+                                        BackgroundColor="LightGreen"
+                                        Title="Tipo de contrato">
+                                    <Picker.Items>
+                                        <x:String>Tiempo Indeterminado</x:String>
+                                        <x:String>Tiempo Determinado</x:String>
+                                        <x:String>Por Obra o Tiempo Determinado</x:String>
+                                        <x:String>Capacitación Inicial</x:String>
+                                        <x:String>Temporada</x:String>
+                                    </Picker.Items>
+                                </Picker>
+                            </Frame>
+                        </StackLayout>
+                    </Grid>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Horario de Trabajo *" TextColor="#374151" FontAttributes="Bold" />
+                        <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="10">
+                            <Frame Grid.Column="0" BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="12">
+                                <TimePicker x:Name="HoraInicioTimePicker"
+                                           TextColor="#1f2937"
+                                           BackgroundColor="LightGreen"
+                                           Time="09:00:00" />
+                            </Frame>
+                            <Label Grid.Column="1" Text="a" VerticalOptions="Center" TextColor="#374151" FontSize="16" />
+                            <Frame Grid.Column="2" BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="12">
+                                <TimePicker x:Name="HoraFinTimePicker"
+                                           TextColor="#1f2937"
+                                           BackgroundColor="LightGreen"
+                                           Time="18:00:00" />
+                            </Frame>
+                        </Grid>
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Fecha de Inicio *" TextColor="#374151" FontAttributes="Bold" />
+                        <Frame  BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="16" Padding="6">
+                            <DatePicker x:Name="FechaInicioDatePicker"
+                                       TextColor="#1f2937"
+                                       BackgroundColor="LightGreen"
+                                       />
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Información de la Empresa -->
+            <Frame BackgroundColor="White" CornerRadius="12" Padding="20" HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="🏢 Datos de la Empresa"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#1f2937" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15" RowSpacing="15">
+                        <StackLayout Grid.Column="0" Spacing="8">
+                            <Label Text="Razón Social *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="0">
+                                <Entry x:Name="RazonSocialEntry"
+                                       Text="TechCorp Solutions S.A. de C.V."
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="#1f2937"
+                                       FontSize="16"
+                                       BackgroundColor="Transparent" />
+                            </Frame>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="RFC Empresa *" TextColor="#374151" FontAttributes="Bold" />
+                            <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="0">
+                                <Entry x:Name="RfcEmpresaEntry"
+                                       Text="TCS130401ABC"
+                                       PlaceholderColor="#9ca3af"
+                                       TextColor="#1f2937"
+                                       FontSize="16"
+                                       BackgroundColor="Transparent" />
+                            </Frame>
+                        </StackLayout>
+                    </Grid>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Domicilio de la Empresa *" TextColor="#374151" FontAttributes="Bold" />
+                        <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="5">
+                            <Editor x:Name="DomicilioEmpresaEditor"
+                                    Text="Av. Tecnología 123, Col. Innovación, Ciudad de México, CDMX, C.P. 01234"
+                                    PlaceholderColor="#9ca3af"
+                                    TextColor="#1f2937"
+                                    FontSize="16"
+                                    HeightRequest="80"
+                                    BackgroundColor="Transparent" />
+                        </Frame>
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Representante Legal *" TextColor="#374151" FontAttributes="Bold" />
+                        <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="0">
+                            <Entry x:Name="RepresentanteLegalEntry"
+                                   Text="Lic. María González Rodríguez"
+                                   PlaceholderColor="#9ca3af"
+                                   TextColor="#1f2937"
+                                   FontSize="16"
+                                   BackgroundColor="Transparent" />
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Cláusulas Adicionales -->
+            <Frame BackgroundColor="White" CornerRadius="12" Padding="20" HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="📋 Cláusulas Adicionales"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#1f2937" />
+
+                    <StackLayout Spacing="10">
+                        <StackLayout Orientation="Horizontal" Spacing="10">
+                            <CheckBox x:Name="PeriodoPruebaCheckBox" Color="#0f766e" />
+                            <Label Text="Incluir período de prueba (30 días)"
+                                   TextColor="#374151"
+                                   FontSize="16"
+                                   VerticalOptions="Center" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="10">
+                            <CheckBox x:Name="SeguroMedicoCheckBox" Color="#0f766e" IsChecked="True" />
+                            <Label Text="Seguro médico empresarial"
+                                   TextColor="#374151"
+                                   FontSize="16"
+                                   VerticalOptions="Center" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="10">
+                            <CheckBox x:Name="ValesDespensaCheckBox" Color="#0f766e" />
+                            <Label Text="Vales de despensa"
+                                   TextColor="#374151"
+                                   FontSize="16"
+                                   VerticalOptions="Center" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="10">
+                            <CheckBox x:Name="BonoProductividadCheckBox" Color="#0f766e" />
+                            <Label Text="Bono por productividad"
+                                   TextColor="#374151"
+                                   FontSize="16"
+                                   VerticalOptions="Center" />
+                        </StackLayout>
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Observaciones Adicionales" TextColor="#374151" FontAttributes="Bold" />
+                        <Frame BackgroundColor="#f0fdfa" BorderColor="#14b8a6" CornerRadius="8" Padding="5">
+                            <Editor x:Name="ObservacionesEditor"
+                                    Placeholder="Incluya cualquier cláusula o condición adicional específica para este contrato..."
+                                    PlaceholderColor="#9ca3af"
+                                    TextColor="#1f2937"
+                                    FontSize="16"
+                                    HeightRequest="100"
+                                    BackgroundColor="Transparent" />
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Botones de Acción -->
+            <StackLayout Orientation="Horizontal" Spacing="15" HorizontalOptions="FillAndExpand">
+                <Button Text="Limpiar"
+                        BackgroundColor="#ef4444"
+                        TextColor="White"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        HorizontalOptions="FillAndExpand"
+                       />
+
+                <Button Text="Vista Previa"
+                        BackgroundColor="#f59e0b"
+                        TextColor="White"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        HorizontalOptions="FillAndExpand"
+                        />
+
+                <Button Text="Generar Contrato"
+                        BackgroundColor="#0f766e"
+                        TextColor="White"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        HorizontalOptions="FillAndExpand"
+                       />
+            </StackLayout>
+
+            <!-- Resultado/Vista Previa -->
+            <Frame x:Name="ContratoFrame"
+                   BackgroundColor="White"
+                   BorderColor="#0f766e"
+                   CornerRadius="12"
+                   Padding="20"
+                   IsVisible="False"
+                   HasShadow="True">
+                <StackLayout>
+                    <Label Text="📄 Vista Previa del Contrato"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#0f766e"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,15" />
+
+                    <ScrollView HeightRequest="400">
+                        <Label x:Name="ContratoLabel"
+                               TextColor="#1f2937"
+                               FontSize="14"
+                               LineBreakMode="WordWrap" />
+                    </ScrollView>
+
+                    <Button Text="Descargar PDF"
+                            BackgroundColor="#7c3aed"
+                            TextColor="White"
+                            CornerRadius="8"
+                            FontAttributes="Bold"
+                            HeightRequest="45"
+                            Margin="0,15,0,0"
+                           />
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+
+    </ScrollView>
+
+
+</ContentPage>

@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="rhsolutions.ExamenPsicometricoPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Examen Psicométrico"
+             BackgroundColor="#f8fafc">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20">
+
+            <!-- Encabezado -->
+            <Frame BackgroundColor="#1e3a8a" Padding="20" CornerRadius="10" HasShadow="True">
+                <StackLayout>
+                    <Label Text="🧠 EXAMEN PSICOMÉTRICO" 
+                           TextColor="White" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center" />
+                    <Label Text="Evaluación de competencias y habilidades" 
+                           TextColor="#bfdbfe" 
+                           FontSize="14" 
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Información Personal -->
+            <Frame BackgroundColor="White" Padding="15" CornerRadius="8" HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="📋 INFORMACIÓN PERSONAL" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#1e3a8a" />
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Nombre Completo:" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="NombreEntry"
+                               Placeholder="Ingrese su nombre completo"
+                               FontSize="16"
+                               BackgroundColor="#f9fafb"
+                               TextColor="#1f2937" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Edad:" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="EdadEntry"
+                               Placeholder="Ingrese su edad"
+                               Keyboard="Numeric"
+                               MaxLength="3"
+                               FontSize="16"
+                               BackgroundColor="#f9fafb"
+                               TextColor="#1f2937"
+                               TextChanged="OnEdadTextChanged" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Puesto al que Aspira:" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="PuestoEntry"
+                               Placeholder="Ingrese el puesto deseado"
+                               FontSize="16"
+                               BackgroundColor="#f9fafb"
+                               TextColor="#1f2937" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="Fecha de Evaluación:" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="FechaEntry"
+                               IsEnabled="False"
+                               IsReadOnly="True"
+                               FontSize="16"
+                               BackgroundColor="#e5e7eb"
+                               TextColor="#6b7280" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Sección 1: Habilidades Cognitivas -->
+            <Frame BackgroundColor="White" Padding="15" CornerRadius="8" HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="🧩 HABILIDADES COGNITIVAS" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#1e3a8a" />
+
+                    <StackLayout Spacing="8">
+                        <Label Text="1. Capacidad de Análisis (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="AnalisisEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               BackgroundColor="#f9fafb"
+                               TextColor="Black"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="AnalisisValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="2. Memoria de Trabajo (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="MemoriaEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               TextColor="Black"
+                               BackgroundColor="#f9fafb"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="MemoriaValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="3. Velocidad de Procesamiento (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="VelocidadEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               TextColor="Black"
+                               BackgroundColor="#f9fafb"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="VelocidadValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Sección 2: Personalidad -->
+            <Frame BackgroundColor="White" Padding="15" CornerRadius="8" HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="👤 RASGOS DE PERSONALIDAD" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#1e3a8a" />
+
+                    <StackLayout Spacing="8">
+                        <Label Text="4. Extroversión (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="ExtroversionEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               TextColor="Black"
+                               BackgroundColor="#f9fafb"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="ExtroversionValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="5. Responsabilidad (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="ResponsabilidadEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               TextColor="Black"
+                               BackgroundColor="#f9fafb"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="ResponsabilidadValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="6. Estabilidad Emocional (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="EstabilidadEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               TextColor="Black"
+                               BackgroundColor="#f9fafb"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="EstabilidadValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Sección 3: Competencias Laborales -->
+            <Frame BackgroundColor="White" Padding="15" CornerRadius="8" HasShadow="True">
+                <StackLayout Spacing="15">
+                    <Label Text="💼 COMPETENCIAS LABORALES" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#1e3a8a" />
+
+                    <StackLayout Spacing="8">
+                        <Label Text="7. Liderazgo (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="LiderazgoEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               TextColor="Black"
+                               BackgroundColor="#f9fafb"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="LiderazgoValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="8. Trabajo en Equipo (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="TrabajoEquipoEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               TextColor="Black"
+                               BackgroundColor="#f9fafb"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="TrabajoEquipoValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="9. Adaptabilidad (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="AdaptabilidadEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               TextColor="Black"
+                               BackgroundColor="#f9fafb"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="AdaptabilidadValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+
+                    <StackLayout Spacing="8">
+                        <Label Text="10. Comunicación (1-10):" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                        <Entry x:Name="ComunicacionEntry"
+                               Placeholder="Califique del 1 al 10"
+                               Keyboard="Numeric"
+                               MaxLength="2"
+                               FontSize="16"
+                               TextColor="Black"
+                               BackgroundColor="#f9fafb"
+                               TextChanged="OnPuntajeTextChanged" />
+                        <Label x:Name="ComunicacionValidation" 
+                               TextColor="Red" 
+                               FontSize="12" 
+                               IsVisible="False"
+                               Text="El puntaje debe estar entre 1 y 10" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Observaciones -->
+            <Frame BackgroundColor="White" Padding="15" CornerRadius="8" HasShadow="True">
+                <StackLayout Spacing="8">
+                    <Label Text="📝 OBSERVACIONES ADICIONALES" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#1e3a8a" />
+                    <Label Text="Observaciones del Evaluador:" FontSize="14" FontAttributes="Bold" TextColor="#374151" />
+                    <Editor x:Name="ObservacionesEditor"
+                            Placeholder="Ingrese observaciones adicionales sobre el candidato..."
+                            HeightRequest="100"
+                            FontSize="14"
+                            BackgroundColor="#f9fafb"
+                            TextColor="#1f2937" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Resultados -->
+            <Frame BackgroundColor="#ecfdf5" Padding="15" CornerRadius="8" HasShadow="True">
+                <StackLayout Spacing="10">
+                    <Label Text="📊 RESULTADOS DEL EXAMEN" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="#059669" />
+
+                    <Label x:Name="PuntajeTotalLabel"
+                           Text="Puntaje Total: -- / 100"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1f2937" />
+
+                    <Label x:Name="PromedioLabel"
+                           Text="Promedio: -- / 10"
+                           FontSize="16"
+                           TextColor="#374151" />
+
+                    <Label x:Name="EvaluacionLabel"
+                           Text="Evaluación: --"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#059669" />
+
+                    <Label x:Name="RecomendacionLabel"
+                           Text="Recomendación: --"
+                           FontSize="14"
+                           TextColor="#6b7280" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Botones de Acción -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="15">
+                <Button Text="📊 Calcular Resultado"
+                        BackgroundColor="#1e3a8a"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        Padding="15,10"
+                        Clicked="OnCalcularResultadoClicked" />
+
+                <Button Text="🗑️ Limpiar Todo"
+                        BackgroundColor="#dc2626"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        Padding="15,10"
+                        Clicked="OnLimpiarTodoClicked" />
+
+                <Button Text="💾 Guardar"
+                        BackgroundColor="#059669"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        Padding="15,10"
+                        Clicked="OnGuardarClicked" />
+            </StackLayout>
+
+            <!-- Espacio final -->
+            <BoxView HeightRequest="20" BackgroundColor="Transparent" />
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>
